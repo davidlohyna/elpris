@@ -25,7 +25,7 @@
  */
 
 #include <SPI.h>
-#include "esp32-iot.h"
+#include "epd2in66g.h"
 #include "imagedata.h"
 
 Epd epd;

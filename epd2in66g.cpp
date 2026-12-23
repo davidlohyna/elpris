@@ -25,7 +25,7 @@
  */
 
 #include <stdlib.h>
-#include "esp32-iot.h"
+#include "epd2in66g.h"
 
 Epd::~Epd() {
 };
