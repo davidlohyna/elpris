@@ -2,7 +2,7 @@
 
 Shows Tibber electricity prices on a Waveshare 2.66" (G) four-colour e-paper panel, driven by a Seeed XIAO ESP32-C3 and built with `arduino-cli`.
 
-> **Status:** work in progress. The sketch currently draws the Waveshare demo image. Price fetching works on the Mac through shell scripts; moving it onto the device is next. See [ROADMAP.md](ROADMAP.md).
+> **Status:** work in progress. The sketch currently draws the Waveshare demo image. Price fetching works on the Mac through shell scripts; moving it onto the device is next.
 
 ## Hardware
 
@@ -33,11 +33,11 @@ The control pins are defined in `epdif.h`. DIN and CLK use the board's hardware 
 | `epd2in66g.cpp`, `epd2in66g.h` | Panel driver (Waveshare 2.66" G) |
 | `epdif.cpp`, `epdif.h` | Low-level SPI and GPIO interface, pin definitions |
 | `imagedata.cpp`, `imagedata.h` | Demo image bitmap |
+| `secrets.example.h` | Template for `secrets.h` (WiFi and Tibber credentials, git-ignored) |
 | `sketch.yaml` | arduino-cli profile: default board and port |
 | `tibber_auth.py` | One-time OAuth login to the Tibber Data API |
 | `tibber_token.sh` | Prints a valid access token and refreshes it when needed |
 | `fetch_prices.sh` | Fetches the current price plus the next 12 hours |
-| `ROADMAP.md` | Plan and design decisions |
 
 ## Building and flashing
 
@@ -45,6 +45,12 @@ Prerequisites: [arduino-cli](https://arduino.github.io/arduino-cli/) with the es
 
 ```sh
 arduino-cli core install esp32:esp32
+```
+
+Copy `secrets.example.h` to `secrets.h` and fill in your WiFi network and Tibber credentials. `secrets.h` is git-ignored.
+
+```sh
+cp secrets.example.h secrets.h
 ```
 
 `sketch.yaml` sets the board (`esp32:esp32:XIAO_ESP32C3`) and port (`/dev/cu.usbmodem1101`). Change the port if yours is different (`arduino-cli board list`).
@@ -79,7 +85,7 @@ These scripts are a reference for what the device will do. They need `curl`, `jq
 
 `tibber_token.sh` refreshes the access token when it is less than 5 minutes from expiring. Tibber rotates the refresh token on every refresh, and the script saves the new one back into `.env`. If a refresh fails, run `tibber_auth.py` again.
 
-Because the refresh token rotates, the device and the Mac can't share one: each refresh invalidates the other's copy.
+Because the refresh token rotates, the device gets its own login rather than sharing the Mac's: after each refresh the old token only keeps working for a short grace period, so two copies of one login would soon fall out of sync.
 
 ## License
 
