@@ -2,7 +2,7 @@
 
 Shows Tibber electricity prices on a Waveshare 2.66" (G) four-colour e-paper panel, driven by a Seeed XIAO ESP32-C3 and built with `arduino-cli`.
 
-> **Status:** work in progress. The sketch currently draws the Waveshare demo image. Price fetching works on the Mac through shell scripts; moving it onto the device is next.
+> **Status:** work in progress. The sketch currently draws the Waveshare demo image. Price fetching works on the Mac through shell scripts; moving it onto the device is next. See [ROADMAP.md](ROADMAP.md).
 
 ## Hardware
 
@@ -38,6 +38,7 @@ The control pins are defined in `epdif.h`. DIN and CLK use the board's hardware 
 | `tibber_auth.py` | One-time OAuth login to the Tibber Data API |
 | `tibber_token.sh` | Prints a valid access token and refreshes it when needed |
 | `fetch_prices.sh` | Fetches the current price plus the next 12 hours |
+| `ROADMAP.md` | Stages and design decisions |
 
 ## Building and flashing
 
